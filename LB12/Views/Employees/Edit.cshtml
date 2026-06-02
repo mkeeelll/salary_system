@@ -1,0 +1,64 @@
+﻿@model LB12.Models.Employee
+
+@{
+    ViewData["Title"] = "Edit";
+}
+
+<h1>Редактирование</h1>
+
+<h4>Сотрудник</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Edit">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input type="hidden" asp-for="IdEmployee" />
+            <div class="form-group">
+                <label asp-for="NameEmp" class="control-label"></label>
+                <input asp-for="NameEmp" class="form-control" />
+                <span asp-validation-for="NameEmp" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="IdPost" class="control-label"></label>
+                <select asp-for="IdPost" class="form-control" asp-items="ViewBag.IdPost"></select>
+                <span asp-validation-for="IdPost" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="DateAdd" class="control-label"></label>
+                <input asp-for="DateAdd" class="form-control" />
+                <span asp-validation-for="DateAdd" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="IdRate" class="control-label"></label>
+                <select asp-for="IdRate" class="form-control" asp-items="ViewBag.IdRate"></select>
+                <span asp-validation-for="IdRate" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="IdPaymentMeth" class="control-label"></label>
+                <select asp-for="IdPaymentMeth" class="form-control" asp-items="ViewBag.IdPaymentMeth"></select>
+                <span asp-validation-for="IdPaymentMeth" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Login" class="control-label"></label>
+                <input asp-for="Login" class="form-control" />
+                <span asp-validation-for="Login" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Password" class="control-label"></label>
+                <input asp-for="Password" class="form-control" />
+                <span asp-validation-for="Password" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Сохранить" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-action="Index">Назад</a>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

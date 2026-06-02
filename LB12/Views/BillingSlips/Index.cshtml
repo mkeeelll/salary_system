@@ -1,0 +1,65 @@
+﻿@model IEnumerable<LB12.Models.BillingSlip>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Расчетные листы</h1>
+
+<p>
+    <a asp-action="Create">Создать</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.BillingDate)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.BasicPayment)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Commissions)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.IdEmployeeNavigation)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.IdPeriodNavigation)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.IdStatusDocumentNavigation)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.BillingDate)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.BasicPayment)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Commissions)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.IdEmployeeNavigation.IdEmployee)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.IdPeriodNavigation.IdPeriod)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.IdStatusDocumentNavigation.IdStatusDocument)
+            </td>
+            <td>
+                <a asp-action="Edit" asp-route-id="@item.NumberBillingSlip">Редактировать</a> |
+                <a asp-action="Details" asp-route-id="@item.NumberBillingSlip">Детали</a> |
+                <a asp-action="Delete" asp-route-id="@item.NumberBillingSlip">Удалить</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

@@ -1,0 +1,57 @@
+﻿@{
+    ViewData["Title"] = "Главная страница";
+    var employees = ViewBag.PendingEmployees as List<LB12.Models.Employee>;
+    var count = ViewBag.PendingCount;
+    var userName = ViewBag.UserFullName;
+    var currentDate = ViewBag.CurrentDate;
+}
+
+<div class="home-container">
+    <div class="welcome-section">
+        <h1 class="welcome-title">Добрый день, @userName!</h1>
+    </div>
+
+    <div class="pending-card">
+        <div class="pending-header">
+            <h3>Сотрудники с не утвержденным расчетом</h3>
+            <span class="pending-count">Количество: @count</span>
+        </div>
+
+        <table class="pending-table">
+            <tbody>
+                @if (employees != null && employees.Any())
+                {
+                    foreach (var employee in employees)
+                    {
+                        <tr>
+                            <td>@employee.NameEmp</td>
+                            <td class="action-cell">
+                                <button class="btn-approve" onclick="approveEmployee(@employee.IdEmployee)">
+                                    Утвердить
+                                </button>
+                            </td>
+                        </tr>
+                    }
+                }
+                else
+                {
+                    <tr>
+                        <td colspan="2" class="text-muted">Нет сотрудников с неутвержденным расчетом</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+    <div class="date-footer">
+        @currentDate
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        function approveEmployee(employeeId) {
+            alert('Утверждение сотрудника с ID: ' + employeeId);
+        }
+    </script>
+}

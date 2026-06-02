@@ -1,0 +1,47 @@
+﻿@model IEnumerable<LB12.Models.Rate>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Тарифы</h1>
+
+<p>
+    <a asp-action="Create">Создать</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.RateType)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.RateSize)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.PercentSize)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.RateType)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.RateSize)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.PercentSize)
+            </td>
+            <td>
+                <a asp-action="Edit" asp-route-id="@item.IdRate">Редактировать</a> |
+                <a asp-action="Details" asp-route-id="@item.IdRate">Детали</a> |
+                <a asp-action="Delete" asp-route-id="@item.IdRate">Удалить</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

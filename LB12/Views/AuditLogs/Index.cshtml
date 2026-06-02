@@ -1,0 +1,53 @@
+﻿@model IEnumerable<LB12.Models.AuditLog>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Журнал аудита</h1>
+
+<p>
+    <a asp-action="Create">Создать</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.Action)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.TableName)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.DateTime)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.IdEmployeeNavigation)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.Action)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.TableName)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.DateTime)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.IdEmployeeNavigation.IdEmployee)
+            </td>
+            <td>
+                <a asp-action="Edit" asp-route-id="@item.IdAudit">Редактировать</a> |
+                <a asp-action="Details" asp-route-id="@item.IdAudit">Детали</a> |
+                <a asp-action="Delete" asp-route-id="@item.IdAudit">Удалить</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

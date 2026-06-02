@@ -1,0 +1,47 @@
+﻿@model IEnumerable<LB12.Models.Order>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Заказы</h1>
+
+<p>
+    <a asp-action="Create">Создать</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.OrderDate)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.AmountSales)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.IdStatusDocumentNavigation)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.OrderDate)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.AmountSales)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.IdStatusDocumentNavigation.IdStatusDocument)
+            </td>
+            <td>
+                <a asp-action="Edit" asp-route-id="@item.IdOrders">Редактировать</a> |
+                <a asp-action="Details" asp-route-id="@item.IdOrders">Детали</a> |
+                <a asp-action="Delete" asp-route-id="@item.IdOrders">Удалить</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

@@ -1,0 +1,63 @@
+﻿@model LB12.Models.BillingSlip
+
+@{
+    ViewData["Title"] = "Edit";
+}
+
+<h1>Редактирование</h1>
+
+<h4>Расчетный лист</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Edit">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input type="hidden" asp-for="NumberBillingSlip" />
+            <div class="form-group">
+                <label asp-for="IdEmployee" class="control-label"></label>
+                <select asp-for="IdEmployee" class="form-control" asp-items="ViewBag.IdEmployee"></select>
+                <span asp-validation-for="IdEmployee" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="IdPeriod" class="control-label"></label>
+                <select asp-for="IdPeriod" class="form-control" asp-items="ViewBag.IdPeriod"></select>
+                <span asp-validation-for="IdPeriod" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="BillingDate" class="control-label"></label>
+                <input asp-for="BillingDate" class="form-control" />
+                <span asp-validation-for="BillingDate" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="BasicPayment" class="control-label"></label>
+                <input asp-for="BasicPayment" class="form-control"
+                       step="0.01" lang="en" inputmode="decimal"
+                       placeholder="0.00" type="number" />
+                <span asp-validation-for="BasicPayment" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Commissions" class="control-label"></label>
+                <input asp-for="Commissions" class="form-control"
+                       step="0.01" lang="en" inputmode="decimal"
+                       placeholder="0.00" type="number" />
+                <span asp-validation-for="Commissions" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="IdStatusDocument" class="control-label"></label>
+                <select asp-for="IdStatusDocument" class="form-control" asp-items="ViewBag.IdStatusDocument"></select>
+                <span asp-validation-for="IdStatusDocument" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Сохранить" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-action="Index">Назад</a>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

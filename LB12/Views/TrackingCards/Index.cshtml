@@ -1,0 +1,59 @@
+﻿@model IEnumerable<LB12.Models.TrackingCard>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Карточки учета времени</h1>
+
+<p>
+    <a asp-action="Create">Создать</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.Date)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.TimeStart)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.TimeEnd)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.IdEmployeeNavigation)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.IdStatusDocumentNavigation)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.Date)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.TimeStart)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.TimeEnd)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.IdEmployeeNavigation.IdEmployee)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.IdStatusDocumentNavigation.IdStatusDocument)
+            </td>
+            <td>
+                <a asp-action="Edit" asp-route-id="@item.IdTrackingCard">Редактировать</a> |
+                <a asp-action="Details" asp-route-id="@item.IdTrackingCard">Детали</a> |
+                <a asp-action="Delete" asp-route-id="@item.IdTrackingCard">Удалить</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

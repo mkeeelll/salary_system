@@ -1,0 +1,71 @@
+﻿@model IEnumerable<LB12.Models.Employee>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Сотрудники</h1>
+
+<p>
+    <a asp-action="Create">Создать</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.NameEmp)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.DateAdd)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Login)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Password)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.IdPaymentMethNavigation)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.IdPostNavigation)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.IdRateNavigation)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.NameEmp)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.DateAdd)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Login)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Password)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.IdPaymentMethNavigation.IdPaymentMethod)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.IdPostNavigation.IdPost)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.IdRateNavigation.IdRate)
+            </td>
+            <td>
+                <a asp-action="Edit" asp-route-id="@item.IdEmployee">Редактировать</a> |
+                <a asp-action="Details" asp-route-id="@item.IdEmployee">Детали</a> |
+                <a asp-action="Delete" asp-route-id="@item.IdEmployee">УДалить</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

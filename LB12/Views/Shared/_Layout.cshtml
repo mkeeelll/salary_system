@@ -1,0 +1,95 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Расчет зарплаты</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+    <div class="container-fluid">
+        <div class="row">
+            @{
+                var isLoginPage = ViewContext.RouteData.Values["controller"]?.ToString() == "Account"
+                && ViewContext.RouteData.Values["action"]?.ToString() == "Login";
+            }
+
+            @if (!isLoginPage)
+            {
+                <nav class="col-md-3 col-lg-2 sidebar">
+                    <div class="sidebar-header">
+                        <h3><a asp-controller="Home" asp-action="Index">Расчетник</a></h3>
+                    </div>
+
+                    <div class="sidebar-menu">
+                        <div class="menu-item">
+                            <div class="menu-sub">
+                                <div class="sub-item">
+                                     <span>Мои данные</span> 
+                                    <div class="sub-submenu">
+                                        <a asp-controller="TrackingCards" asp-action="Index">Карточки учёта рабочего времени</a>
+                                        <a asp-controller="BillingSlips" asp-action="Index">Расчетные листы</a>
+                                        <a href="#">Отчеты</a>
+                                    </div>
+                                    <a asp-controller="TrackingCards" asp-action="Index" style="color: white; text-decoration: none; display: block; padding: 8px 12px;">Учёт рабочего времени</a>
+                                </div>
+                                <div class="sub-item">
+                                    <a asp-controller="Orders" asp-action="Index" style="color: white; text-decoration: none; display: block; padding: 8px 12px;">Управление заказами</a>
+                                </div>
+                                <div class="sub-item">
+                                    <span>Расчет зарплаты</span>
+                                    <div class="sub-submenu">
+                                        <a asp-controller="BillingSlips" asp-action="Index">Расчетные листы</a>
+                                          <a asp-controller="BillingSlips" asp-action="Index">История выплат</a>
+                                        <a asp-controller="BillingSlips" asp-action="Index">Чеки</a> 
+                                    </div>
+                                </div>
+                                <div class="sub-item">
+                                    <span>Отчеты</span>
+                                </div> 
+                                <div class="sub-item">
+                                    <span>Администрирование</span>
+                                    <div class="sub-submenu">
+                                        <a asp-controller="Employees" asp-action="Index">Сотрудники</a>
+                                        <a asp-controller="Posts" asp-action="Index">Должности</a>
+                                        <a asp-controller="Rates" asp-action="Index">Тарифы</a>
+                                        <a asp-controller="BillingPeriods" asp-action="Index">Расчетные периоды</a>
+                                        <a asp-controller="PaymentMethods" asp-action="Index">Способы оплаты</a>
+                                        <a asp-controller="StatusDocuments" asp-action="Index">Статусы документов</a>
+                                        <a asp-controller="AuditLogs" asp-action="Index">История изменений</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="menu-bottom">
+                            <a asp-controller="Account" asp-action="Logout">Выход</a>
+                        </div>
+                    </div>
+                </nav>
+            }
+
+            <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4">
+                @RenderBody()
+            </main>
+        </div>
+    </div>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+
+    <script>
+        $(document).ready(function() {
+            $('.sub-item').hover(function() {
+                $(this).find('.sub-submenu').stop(true, true).fadeIn(200);
+            }, function() {
+                $(this).find('.sub-submenu').stop(true, true).fadeOut(200);
+            });
+        });
+    </script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

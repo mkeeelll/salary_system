@@ -1,0 +1,47 @@
+﻿@model IEnumerable<LB12.Models.BillingPeriod>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Расчетные периоды</h1>
+
+<p>
+    <a asp-action="Create">Создать</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.PeriodStart)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.PeriodEnd)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.PeriodType)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.PeriodStart)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.PeriodEnd)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.PeriodType)
+            </td>
+            <td>
+                <a asp-action="Edit" asp-route-id="@item.IdPeriod">Редактировать</a> |
+                <a asp-action="Details" asp-route-id="@item.IdPeriod">Детали</a> |
+                <a asp-action="Delete" asp-route-id="@item.IdPeriod">Удалить</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>
